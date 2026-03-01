@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Summarizer for Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Video Summarizer & Learning Tool</h1>
+        <p>Enhance your learning with AI-powered video summaries and quizzes.</p>
+    </header>
+
+    <main class="container">
+        <!-- Input Section -->
+        <section class="card" id="input-section">
+            <h2>Process a Video</h2>
+            <form id="process-form">
+                <div class="form-group">
+                    <label for="video_url">Enter YouTube URL:</label>
+                    <input type="url" id="video_url" name="video_url" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+                <div class="divider">OR</div>
+                <div class="form-group">
+                    <label for="video_file">Upload Video File (.mp4, .mov):</label>
+                    <input type="file" id="video_file" name="video_file" accept="video/mp4,video/quicktime">
+                </div>
+                <button type="submit" id="submit-btn">Process Video</button>
+            </form>
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+                <p>Processing video... This may take a few minutes.</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="hidden">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('summary')">Summary</button>
+                <button class="tab-btn" onclick="showTab('structured')">Structured Notes</button>
+                <button class="tab-btn" onclick="showTab('quiz')">Quiz</button>
+            </div>
+
+            <div id="summary" class="tab-content">
+                <h2>Timestamped Summary</h2>
+                <div id="summary-list"></div>
+            </div>
+
+            <div id="structured" class="tab-content hidden">
+                <h2>Key Learning Points</h2>
+                <div id="structured-content">
+                    <h3>Definitions</h3><ul id="list-definitions"></ul>
+                    <h3>Key Concepts</h3><ul id="list-concepts"></ul>
+                    <h3>Examples</h3><ul id="list-examples"></ul>
+                    <h3>Conclusion</h3><p id="text-conclusion"></p>
+                </div>
+            </div>
+
+            <div id="quiz" class="tab-content hidden">
+                <h2>Knowledge Check</h2>
+                <div id="quiz-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

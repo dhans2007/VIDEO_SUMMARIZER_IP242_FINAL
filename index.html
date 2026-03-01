@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Summarization Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-graduation-cap"></i> Video Summarizer</h1>
+            <p>Transform educational videos into concise summaries and quizzes.</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="upload">Upload Video</button>
+                    <button class="tab-btn" data-tab="url">Video URL</button>
+                </div>
+
+                <div class="tab-content active" id="upload-tab">
+                    <div class="upload-area" id="drop-zone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & Drop video here or <span class="browse-btn">Browse</span></p>
+                        <input type="file" id="video-file" accept=".mp4,.mov" hidden>
+                        <p class="file-info" id="file-name"></p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="url-tab">
+                    <div class="url-input-group">
+                        <i class="fab fa-youtube"></i>
+                        <input type="text" id="video-url" placeholder="Paste YouTube or direct video URL here...">
+                    </div>
+                </div>
+
+                <button id="process-btn" class="primary-btn">
+                    <span>Process Video</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </section>
+
+            <section id="loading-section" class="hidden">
+                <div class="loader"></div>
+                <p id="loading-text">Analyzing video content...</p>
+            </section>
+
+            <section id="results-section" class="hidden">
+                <div class="results-tabs">
+                    <button class="result-tab-btn active" data-result="summary">Summary</button>
+                    <button class="result-tab-btn" data-result="quiz">Quiz</button>
+                </div>
+
+                <div class="result-content active" id="summary-content">
+                    <div class="placeholder-text">Summary will appear here.</div>
+                </div>
+
+                <div class="result-content" id="quiz-content">
+                    <div class="placeholder-text">Quiz will appear here.</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Video Summarization Tool - Academic Innovation Practicum</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

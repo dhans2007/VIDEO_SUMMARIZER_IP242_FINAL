@@ -1,0 +1,8 @@
+flask
+yt-dlp
+moviepy
+openai-whisper
+transformers
+torch
+nltk
+werkzeug
